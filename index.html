@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Be My Valentine 💖</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        width: 330px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #noBtn {
+        background-color: #aaa;
+        color: white;
+        position: absolute;
+    }
+
+    /* Popup */
+    .popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        justify-content: center;
+        align-items: center;
+        z-index: 5;
+    }
+
+    .popup-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); }
+        to { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(0.5);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine, Baba? 💘</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😏</button>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>you are mine 💕</h2>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">Okay 😍</button>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popupText");
+    const container = document.querySelector(".container");
+    const music = document.getElementById("bgMusic");
+
+    // No button runs away
+    noBtn.style.left = "55%";
+    noBtn.style.top = "65%";
+
+    noBtn.addEventListener("mouseover", () => {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    });
+
+    // Cute messages for Baba 💕
+    const messages = [
+        " From the moment you came into my life , everything changed",
+        "you are my home,my heart, my safest place", 
+        "Through every tear ,every smile, every heartbeat, i choose you",
+       " No matter where life takes us, my love  for you always remain",
+        "You make my world brighter every day, Baba 💖",
+        "I’m so lucky to have you as my Valentine 🥹❤️",
+        "My heart chose you, always 💕",
+        "This moment just became my favorite 😍",
+        "Thank you for being my Baba 💘"
+    ];
+
+    yesBtn.addEventListener("click", () => {
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        popupText.textContent = randomMessage;
+        popup.style.display = "flex";
+        music.play();
+        createHearts();
+    });
+
+    function closePopup() {
+        popup.style.display = "none";
+    }
+
+    // Floating hearts generator
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
